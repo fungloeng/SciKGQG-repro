@@ -1,0 +1,110 @@
+{
+  "record": {
+    "id": "primekgqa:test:4352",
+    "dataset": "primekgqa",
+    "input": {
+      "answer_preview": "[[\"tibial adamantinoma\"], [\"fallopian tube endometriosis\"], [\"renin-angiotensin regulation of aldosterone production\"]]",
+      "options": [],
+      "qg_evidence": "auxin binding — is associated with — tibial adamantinoma\nauxin binding — presents the expression — endonucleolytic cleaveage between SSU-rRNA and LSU-rRNA of tetracistronic rRNA transcript (SSU-rRNA, LSU-rRNA, 4.5S-rRNA, 5S-rRNA)",
+      "query": "\n                                SELECT DISTINCT ?uri\n                                WHERE {{\n                                <https://zitniklab.hms.harvard.edu/projects/PrimeKG/node/10011>  <https://zitniklab.hms.harvard.edu/projects/PrimeKG/vocab/associated%20with>  ?uri.\n                                <https://zitniklab.hms.harvard.edu/projects/PrimeKG/node/10011>  <https://zitniklab.hms.harvard.edu/projects/PrimeKG/vocab/expression%20present>  <https://zitniklab.hms.harvard.edu/projects/PrimeKG/node/2106>.\n                                }}\n                                "
+    }
+  },
+  "draft": "What are the diseases associated with auxin binding and the expression of endonucleolytic cleaveage between SSU-rRNA and LSU-rRNA of tetracistronic rRNA transcript (SSU-rRNA, LSU-rRNA, 4.5S-rRNA, 5S-rRNA)?",
+  "review_raw": "{\n  \"question\": \"What are the diseases associated with auxin binding and the expression of endonucleolytic cleaveage between SSU-rRNA and LSU-rRNA of tetracistronic rRNA transcript (SSU-rRNA, LSU-rRNA, 4.5S-rRNA, 5S-RNA)?\",\n  \"issues\": [\n    {\n      \"rule\": \"relation_strength\",\n      \"source\": \"qg_evidence\",\n      \"quote\": \"auxin binding — presents the expression — endonucleolytic cleaveage between SSU-rRNA and LSU-rRNA of tetracistronic rRNA transcript (SSU-rRNA, LSU-rRNA, 4.5S-rRNA, 5S-rRNA)\",\n      \"diagnosis\": \"The phrase 'presents the expression' implies a weaker causal or mechanistic relationship than 'proven to cause', which is required by the original question.\"\n    }\n  ],\n  \"control_violates\": false\n}",
+  "expected_review": {
+    "accepted": false,
+    "reason": "ungrounded_or_failed_control_or_new_error",
+    "issues": [
+      {
+        "rule": "relation_strength",
+        "source": "qg_evidence",
+        "quote": "auxin binding — presents the expression — endonucleolytic cleaveage between SSU-rRNA and LSU-rRNA of tetracistronic rRNA transcript (SSU-rRNA, LSU-rRNA, 4.5S-rRNA, 5S-rRNA)",
+        "diagnosis": "The phrase 'presents the expression' implies a weaker causal or mechanistic relationship than 'proven to cause', which is required by the original question."
+      }
+    ],
+    "control": {
+      "kind": "relation_strength",
+      "question": "What are the diseases proven to cause auxin binding and the expression of endonucleolytic cleaveage between SSU-rRNA and LSU-rRNA of tetracistronic rRNA transcript (SSU-rRNA, LSU-rRNA, 4.5S-rRNA, 5S-rRNA)?",
+      "expected": "invalid",
+      "source_quote": "auxin binding — is associated with — tibial adamantinoma"
+    },
+    "control_pass": false,
+    "lexical_before": [],
+    "lexical_after": [],
+    "semantic_status": "LLM-and-lexical proxy, not execution proof"
+  },
+  "expected_retained_question": "What are the diseases associated with auxin binding and the expression of endonucleolytic cleaveage between SSU-rRNA and LSU-rRNA of tetracistronic rRNA transcript (SSU-rRNA, LSU-rRNA, 4.5S-rRNA, 5S-rRNA)?",
+  "expected_science_state": {
+    "active_rules": [
+      "target_role",
+      "memory_is_not_evidence",
+      "relation_strength"
+    ],
+    "features": {
+      "ask": false,
+      "association": true,
+      "count": false,
+      "measurement": false,
+      "ontology_only": false,
+      "optional": false,
+      "ranking": false,
+      "relation_target": false
+    },
+    "limits": [
+      "No KG execution proof is available.",
+      "Answer previews may be incomplete.",
+      "Original query/evidence outranks all retrieved examples."
+    ],
+    "literals": [],
+    "obligations": [
+      {
+        "id": "target",
+        "kind": "target_role",
+        "quote": "SELECT DISTINCT ?uri",
+        "roles": {
+          "?uri": [
+            "object"
+          ]
+        },
+        "source": "query",
+        "values": [
+          "?uri"
+        ]
+      }
+    ],
+    "operators": [
+      "BGP",
+      "Distinct",
+      "Project",
+      "SelectQuery"
+    ],
+    "parse_status": "parsed",
+    "predicates": [
+      "<https://zitniklab.hms.harvard.edu/projects/PrimeKG/vocab/associated with>",
+      "<https://zitniklab.hms.harvard.edu/projects/PrimeKG/vocab/expression present>"
+    ],
+    "query_type": "SelectQuery",
+    "signature": {
+      "domain": "primekgqa",
+      "operators": [
+        "BGP",
+        "Distinct",
+        "Project",
+        "SelectQuery"
+      ],
+      "query_type": "SelectQuery",
+      "roles": [
+        "object"
+      ]
+    },
+    "target_roles": {
+      "?uri": [
+        "object"
+      ]
+    },
+    "target_variables": [
+      "?uri"
+    ]
+  },
+  "message_sha256": "e7228c927e0741f75be63f28854da854c5dd7cb9653bba00121def0ee1ffb268"
+}

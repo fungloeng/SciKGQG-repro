@@ -1,0 +1,111 @@
+{
+  "record": {
+    "id": "sciqa:AQ0366",
+    "dataset": "sciqa",
+    "input": {
+      "answer_preview": "[[\"R129411\", \"SciBERT: A Pretrained Language Model for Scientific Text\"]]",
+      "options": [],
+      "qg_evidence": "",
+      "query": "SELECT DISTINCT ?paper ?paper_lbl\nWHERE {\n  ?dataset        a                orkgc:Dataset;\n                  rdfs:label       ?dataset_lbl.\n  FILTER (str(?dataset_lbl) = \"SciCite\")\n  ?benchmark      orkgp:HAS_DATASET       ?dataset.\n  ?cont          orkgp:HAS_BENCHMARK      ?benchmark.\n  ?paper         orkgp:P31                ?cont;\n                 rdfs:label               ?paper_lbl.\n}"
+    }
+  },
+  "expected_science_state": {
+    "parse_status": "parsed",
+    "query_type": "SelectQuery",
+    "target_variables": [
+      "?paper",
+      "?paper_lbl"
+    ],
+    "target_roles": {
+      "?paper": [
+        "subject"
+      ],
+      "?paper_lbl": [
+        "object"
+      ]
+    },
+    "operators": [
+      "BGP",
+      "Builtin_STR",
+      "Distinct",
+      "Filter",
+      "Project",
+      "RelationalExpression",
+      "SelectQuery"
+    ],
+    "features": {
+      "ask": false,
+      "count": false,
+      "ranking": false,
+      "optional": false,
+      "measurement": false,
+      "association": false,
+      "relation_target": false,
+      "ontology_only": false
+    },
+    "literals": [
+      "SciCite"
+    ],
+    "predicates": [
+      "<http://orkg.org/orkg/predicate/HAS_BENCHMARK>",
+      "<http://orkg.org/orkg/predicate/HAS_DATASET>",
+      "<http://orkg.org/orkg/predicate/P31>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>"
+    ],
+    "obligations": [
+      {
+        "id": "target",
+        "kind": "target_role",
+        "source": "query",
+        "quote": "SELECT DISTINCT ?paper ?paper_lbl",
+        "values": [
+          "?paper",
+          "?paper_lbl"
+        ],
+        "roles": {
+          "?paper": [
+            "subject"
+          ],
+          "?paper_lbl": [
+            "object"
+          ]
+        }
+      },
+      {
+        "id": "constraint_4",
+        "kind": "scope",
+        "source": "query",
+        "quote": "FILTER (str(?dataset_lbl) = \"SciCite\")"
+      }
+    ],
+    "active_rules": [
+      "target_role",
+      "memory_is_not_evidence",
+      "scope",
+      "scientific_context"
+    ],
+    "signature": {
+      "domain": "sciqa",
+      "query_type": "SelectQuery",
+      "roles": [
+        "object",
+        "subject"
+      ],
+      "operators": [
+        "BGP",
+        "Builtin_STR",
+        "Distinct",
+        "Filter",
+        "Project",
+        "RelationalExpression",
+        "SelectQuery"
+      ]
+    },
+    "limits": [
+      "No KG execution proof is available.",
+      "Answer previews may be incomplete.",
+      "Original query/evidence outranks all retrieved examples."
+    ]
+  }
+}
