@@ -73,6 +73,14 @@ def generate_messages(r,variant,memory):
  return [dict(role='system',content=SYSTEM),dict(role='user',content=js(payload))],selected
 ```
 
+For the expanded branch (`expanded_state_8`), `scoped_ontology` is true in `adaptive_science` mode. If the input has no query, the generator adds a scope constraint before the call.
+
+```python
+ms,items=generate_messages(r,'state_8',memory)
+if scoped_ontology and not r['input']['query']:
+ payload=json.loads(ms[1]['content']);payload['evidence_scope']='The released ontology record is a partial source. Missing annotation does not establish biological nonexistence; scope absence questions to this record. The intended question may not be uniquely recoverable from an answer preview alone.';ms[1]['content']=js(payload)
+```
+
 ```python
 def review_messages(r,draft,scientific):
  payload=dict(source=dict(r['input']),draft_question=draft)
