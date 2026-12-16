@@ -1,0 +1,151 @@
+{
+  "sciqa": {
+    "training": [
+      {
+        "id": "sciqa:AQ0362",
+        "group": 3,
+        "source": {
+          "query": "SELECT DISTINCT ?paper ?paper_lbl\nWHERE {\n  ?dataset        a                orkgc:Dataset;\n                  rdfs:label       ?dataset_lbl.\n  FILTER (str(?dataset_lbl) = \"SemEval-2021 Task 11\")\n  ?benchmark      orkgp:HAS_DATASET       ?dataset.\n  ?cont          orkgp:HAS_BENCHMARK      ?benchmark.\n  ?paper         orkgp:P31                ?cont;\n                 rdfs:label               ?paper_lbl.\n}",
+          "qg_evidence": "Dataset [Dataset] — label [label] — \"Dataset\".\nDataset [Dataset] — type [type] — Class [Class].\nhas benchmark [HAS_BENCHMARK] — label [label] — \"has benchmark\".\nhas benchmark [HAS_BENCHMARK] — type [type] — Predicate [Predicate].\nhas dataset [HAS_DATASET] — label [label] — \"has dataset\".\nhas dataset [HAS_DATASET] — type [type] — Predicate [Predicate].\ncontribution [P31] — label [label] — \"contribution\".\ncontribution [P31] — type [type] — Predicate [Predicate].\nSemEval-2021 Task 11 [R75321] — label [label] — \"SemEval-2021 Task 11\".\nSemEval-2021 Task 11 [R75321] — type [type] — Benchmark Dataset [BENCHMARK_DATASET].\nSemEval-2021 Task 11 [R75321] — type [type] — Contribution [Contribution].\nSemEval-2021 Task 11 [R75321] — type [type] — Dataset [Dataset].\nSemEval-2021 Task 11 [R75321] — type [type] — Resource [Resource]."
+        },
+        "question": "List the title and ID of research papers that contain a benchmark over the SemEval-2021 Task 11 dataset?"
+      },
+      {
+        "id": "sciqa:AQ0352",
+        "group": 2,
+        "source": {
+          "query": "SELECT DISTINCT ?paper ?paper_lbl\nWHERE {\n  ?dataset        a                orkgc:Dataset;\n                  rdfs:label       ?dataset_lbl.\n  FILTER (str(?dataset_lbl) = \"AAN Corpus\")\n  ?benchmark      orkgp:HAS_DATASET       ?dataset.\n  ?cont          orkgp:HAS_BENCHMARK      ?benchmark.\n  ?paper         orkgp:P31                ?cont;\n                 rdfs:label               ?paper_lbl.\n}",
+          "qg_evidence": "Dataset [Dataset] — label [label] — \"Dataset\".\nDataset [Dataset] — type [type] — Class [Class].\nhas benchmark [HAS_BENCHMARK] — label [label] — \"has benchmark\".\nhas benchmark [HAS_BENCHMARK] — type [type] — Predicate [Predicate].\nhas dataset [HAS_DATASET] — label [label] — \"has dataset\".\nhas dataset [HAS_DATASET] — type [type] — Predicate [Predicate].\ncontribution [P31] — label [label] — \"contribution\".\ncontribution [P31] — type [type] — Predicate [Predicate].\nAAN Corpus [R147659] — label [label] — \"AAN Corpus\".\nAAN Corpus [R147659] — type [type] — Benchmark Dataset [BENCHMARK_DATASET].\nAAN Corpus [R147659] — type [type] — Contribution [Contribution].\nAAN Corpus [R147659] — type [type] — Dataset [Dataset].\nAAN Corpus [R147659] — type [type] — Resource [Resource]."
+        },
+        "question": "List the title and ID of research papers that contain a benchmark over the AAN Corpus dataset?"
+      },
+      {
+        "id": "sciqa:AQ0365",
+        "group": 1,
+        "source": {
+          "query": "SELECT DISTINCT ?paper ?paper_lbl\nWHERE {\n  ?dataset        a                orkgc:Dataset;\n                  rdfs:label       ?dataset_lbl.\n  FILTER (str(?dataset_lbl) = \"ACL-ARC\")\n  ?benchmark      orkgp:HAS_DATASET       ?dataset.\n  ?cont          orkgp:HAS_BENCHMARK      ?benchmark.\n  ?paper         orkgp:P31                ?cont;\n                 rdfs:label               ?paper_lbl.\n}",
+          "qg_evidence": ""
+        },
+        "question": "What are the titles and IDs of research papers that include a benchmark for the ACL-ARC dataset?"
+      }
+    ],
+    "expected_ids": [
+      "sciqa:AQ0365",
+      "sciqa:AQ0352",
+      "sciqa:AQ0362"
+    ],
+    "template": {
+      "enabled": true,
+      "template": "Give me a list of research papers along with their titles and IDs, that have performed benchmarks on the @@S0@@ dataset?",
+      "support_groups": 32,
+      "crossfit_exact": 0.12121212121212122,
+      "crossfit_gain_vs_standard": 0.2680354453665323,
+      "crossfit_scores": {
+        "ROUGE-L": 0.5281951589021799
+      },
+      "crossfit": [
+        {
+          "gain": 0.2724965031229754
+        },
+        {
+          "gain": 0.24642903756159246
+        }
+      ],
+      "evidence": "Train-only meta-agent template compilation with two-way disjoint-source transfer and lexical scientific guards. A reference-similarity calibration, not a semantic correctness proof.",
+      "train_groups": [
+        1,
+        2,
+        3
+      ],
+      "key": "f16d2e98e4ee5e619bfd6efff3dca6a6222450567e450a86183da55ed7e63567"
+    },
+    "draft": "Give me a list of research papers along with their titles and IDs, that have performed benchmarks on the SciCite dataset?",
+    "readback": {
+      "target_kind": "count",
+      "target_quote": "list of research papers along with their titles and IDs",
+      "condition_quotes": [
+        "that have performed benchmarks on the SciCite dataset"
+      ],
+      "entity_quotes": [],
+      "ambiguous": false
+    },
+    "judge": {
+      "choice": "equal",
+      "B_valid": true,
+      "uncertain": false
+    }
+  },
+  "geography": {
+    "record": {
+      "id": "geoquestions1089:817",
+      "dataset": "geoquestions1089",
+      "input": {
+        "query": "ASK WHERE { { SELECT (strdf:area(?cWKT) AS ?area) (strdf:area(?LWKT) AS ?Larea) WHERE { ?city rdf:type y2geoo:OSM_city ; geo:hasGeometry ?geoc . ?geoc geo:asWKT ?cWKT . yago:United_Kingdom geo:hasGeometry ?geom . ?geom geo:asWKT ?ukWKT . yago:Liverpool geo:hasGeometry ?geom1 . ?geom1 geo:asWKT ?LWKT FILTER geof:sfContains(?ukWKT, ?cWKT) } ORDER BY DESC(?area) LIMIT 1 } FILTER ( ?Larea > ?area ) } ",
+        "qg_evidence": "The release provides a formal geospatial query and its result, but no per-question witness graph."
+      }
+    },
+    "first": "Which city within the United Kingdom has the largest area that is smaller than the area of Liverpool?",
+    "compact": "Which city within the United Kingdom has a larger area than the largest city contained within the United Kingdom's borders?",
+    "review": {
+      "question": "Which city within the United Kingdom has a larger area than the largest city contained within the United Kingdom's borders?",
+      "issues": [
+        {
+          "rule": "target_role",
+          "source": "query",
+          "quote": "ASK WHERE { { SELECT (strdf:area(?cWKT) AS ?area) (strdf:area(?LWKT) AS ?Larea) WHERE { ?city rdf:type y2geoo:OSM_city ; geo:hasGeometry ?geoc . ?geoc geo:asWKT ?cWKT . yago:United_Kingdom geo:hasGeometry ?geom . ?geom geo:asWKT ?ukWKT . yago:Liverpool geo:hasGeometry ?geom1 . ?geom1 geo:asWKT ?LWKT FILTER geof:sfContains(?ukWKT, ?cWKT) } ORDER BY DESC(?area) LIMIT 1 } FILTER ( ?Larea > ?area ) }",
+          "diagnosis": "The query compares ?Larea (area of Liverpool) with ?area (area of the smallest city), but the draft question asks for a comparison with the largest city, which is a semantic error."
+        }
+      ],
+      "control_violates": true
+    },
+    "retained": "Which city within the United Kingdom has the largest area that is smaller than the area of Liverpool?"
+  },
+  "biomedical": {
+    "record": {
+      "id": "primekgqa:test:5491",
+      "dataset": "primekgqa",
+      "input": {
+        "query": "\n                                SELECT DISTINCT ?uri\n                                WHERE {{\n                                ?uri  <https://zitniklab.hms.harvard.edu/projects/PrimeKG/vocab/interacts%20with>  <https://zitniklab.hms.harvard.edu/projects/PrimeKG/node/51010>.\n                                }}\n                                ",
+        "qg_evidence": "blood — interacts with — microtubule plus-end binding",
+        "answer_preview": "[[\"pharyngeal arch cartilage\"], [\"pleural effusion\"], [\"Submucous cleft hard palate\"]]"
+      }
+    },
+    "incumbent": "What entity interacts with microtubule plus-end binding?",
+    "candidate": "What biological processes involve interactions with microtubule plus-end binding?",
+    "readback": {
+      "target_kind": "unknown",
+      "target_quote": "interactions with microtubule plus-end binding",
+      "condition_quotes": [],
+      "entity_quotes": [],
+      "ambiguous": true
+    },
+    "judge": {
+      "choice": "B",
+      "B_valid": true,
+      "uncertain": false
+    },
+    "final": "What entity interacts with microtubule plus-end binding?"
+  },
+  "ontology": {
+    "record": {
+      "id": "scicueval:GoKG:GoKG-indenti-83",
+      "dataset": "scicueval_gokg",
+      "input": {
+        "query": "",
+        "qg_evidence": "[Term]\nid: GO:0090292\nname: nuclear matrix anchoring at nuclear membrane\nnamespace: biological_process",
+        "answer_preview": "[[\"biological_process\"]]"
+      }
+    },
+    "masked_question": "What is the namespace of [[E0]]?",
+    "program": {
+      "kind": "value",
+      "field": "namespace",
+      "subjects": [
+        "E0"
+      ],
+      "negated": false,
+      "qualifiers": []
+    },
+    "question": "What is the namespace of GO:0090292?"
+  }
+}

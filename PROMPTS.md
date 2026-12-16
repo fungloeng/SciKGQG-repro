@@ -1,6 +1,6 @@
 # Prompt reference
 
-The full configuration uses a structured question state and a training memory of 606 records. The excerpts below preserve the English prompts and the code that constructs their message payloads. Each section is a separate stage. Repeated function names refer to different stages. These excerpts document the model interface. To run the two deterministic examples, use [the replay script](run_minimal_repro.py).
+The full configuration uses a structured question state and a training memory of 606 records. The excerpts below preserve the English prompts and the code that constructs their message payloads. Each section is a separate stage. Repeated function names refer to different stages. These excerpts document the model interface. To run the offline checks, use [the replay script](run_minimal_repro.py).
 
 ## Message format
 
